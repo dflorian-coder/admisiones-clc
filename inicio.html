@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Admisiones · Colegio La Colina</title>
+<style>
+  :root{ --verde:#0D804C; --verde-medio:#20A24B; --verde-noche:#005D43; --lima:#8FD000;
+         --tinta:#1B2B22; --gris:#5B6B62; --fondo:#F6FAF5; --borde:#DCE8DF; }
+  *{ box-sizing:border-box; }
+  body{ margin:0; font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif; color:var(--tinta); background:var(--fondo); }
+  header{ background:linear-gradient(120deg,var(--verde-noche),var(--verde) 60%,var(--verde-medio)); color:#fff; padding:28px 20px 70px; }
+  .marca{ max-width:960px; margin:0 auto; display:flex; align-items:center; gap:16px; }
+  .marca img{ height:58px; background:#fff; border-radius:12px; padding:6px; }
+  .marca h1{ margin:0; font-size:26px; font-weight:700; letter-spacing:.2px; }
+  .marca p{ margin:2px 0 0; opacity:.85; font-size:15px; }
+  main{ max-width:960px; margin:-46px auto 40px; padding:0 20px; display:grid; gap:20px; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); }
+  .tarjeta{ background:#fff; border-radius:16px; padding:24px; box-shadow:0 6px 22px rgba(0,60,35,.08); border:1px solid var(--borde); display:flex; flex-direction:column; }
+  .icono{ width:46px; height:46px; border-radius:12px; display:grid; place-items:center; background:#E7F5EC; color:var(--verde); margin-bottom:14px; }
+  .icono svg{ width:26px; height:26px; }
+  h2{ margin:0 0 6px; font-size:20px; }
+  .tarjeta > p{ margin:0 0 18px; color:var(--gris); font-size:15px; line-height:1.5; flex:1; }
+  .btn{ display:inline-flex; align-items:center; justify-content:center; gap:8px; border:0; border-radius:10px; padding:12px 18px;
+        font-family:inherit; font-size:15px; font-weight:600; line-height:1; cursor:pointer; text-decoration:none; transition:background .15s, transform .05s; }
+  .btn:active{ transform:translateY(1px); }
+  .primario{ background:var(--verde); color:#fff; }
+  .primario:hover{ background:var(--verde-noche); }
+  .secundario{ background:#fff; color:var(--verde); border:1.5px solid var(--verde); }
+  .secundario:hover{ background:#EEF8F1; }
+  .enlace{ display:flex; gap:8px; margin-bottom:10px; }
+  .enlace input{ flex:1; min-width:0; border:1.5px solid var(--borde); border-radius:10px; padding:11px 12px; font:14px ui-monospace,Consolas,monospace; color:var(--tinta); background:#FAFCFA; }
+  .acciones{ display:flex; gap:10px; flex-wrap:wrap; }
+  .nota{ margin-top:14px; font-size:13px; color:var(--gris); background:#F4F8F5; border-radius:10px; padding:10px 12px; line-height:1.45; }
+  .aviso{ position:fixed; left:50%; bottom:24px; transform:translateX(-50%) translateY(20px); opacity:0; background:var(--tinta); color:#fff;
+          padding:11px 18px; border-radius:10px; font-size:14px; transition:all .2s; pointer-events:none; }
+  .aviso.ver{ opacity:1; transform:translateX(-50%); }
+  .pasos{ grid-column:1/-1; }
+  .pasos ol{ margin:6px 0 0; padding-left:20px; color:var(--gris); line-height:1.7; font-size:15px; }
+  .pasos b{ color:var(--tinta); }
+  footer{ text-align:center; color:var(--gris); font-size:13px; padding:0 20px 30px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="marca">
+    <img src="assets/logo-la-colina.png" alt="Colegio La Colina">
+    <div>
+      <h1>Admisiones · Colegio La Colina</h1>
+      <p>Exámenes académicos de admisión</p>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="tarjeta">
+    <div class="icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg></div>
+    <h2>Panel de admisiones</h2>
+    <p>Crear códigos de acceso, ver resultados, calificar preguntas abiertas y enviar informes. Entra con tu correo institucional.</p>
+    <div class="acciones">
+      <a class="btn primario" id="abrirPanel" target="_blank" rel="noopener">Abrir el panel</a>
+    </div>
+    <div class="nota">Solo pueden entrar los correos registrados como administradores o jefes de área.</div>
+  </section>
+
+  <section class="tarjeta">
+    <div class="icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="M10 9h4M10 13h4M10 17h2"/></svg></div>
+    <h2>Examen académico de admisión</h2>
+    <p>Este es el enlace que abre el aspirante para presentar el examen. Allí escribe el código de acceso que se crea en el panel.</p>
+    <div class="enlace">
+      <input id="linkExamen" readonly aria-label="Enlace del examen de admisión">
+    </div>
+    <div class="acciones">
+      <button class="btn primario" id="copiarExamen" type="button">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+        Copiar enlace
+      </button>
+      <a class="btn secundario" id="abrirExamen" target="_blank" rel="noopener">Abrir examen</a>
+    </div>
+  </section>
+
+  <section class="tarjeta pasos">
+    <h2>¿Cómo funciona?</h2>
+    <ol>
+      <li><b>En el panel</b>, «Nuevo código»: nombre del aspirante, grado, tipo y áreas. Sale un código como <code>CLC-7KQ3-M9PX</code>.</li>
+      <li><b>Copia el enlace del examen</b> y ábrelo en el computador donde el aspirante presentará la prueba en el colegio.</li>
+      <li><b>El aspirante</b> escribe su código y presenta cada área con su tiempo.</li>
+      <li><b>Al terminar</b>, las preguntas cerradas se califican solas; los jefes de área califican las abiertas en el panel y el informe PDF llega a admisiones.</li>
+    </ol>
+  </section>
+</main>
+<footer>Colegio La Colina · Coordinación curricular y Admisiones</footer>
+<div class="aviso" id="aviso">Enlace copiado</div>
+
+<script>
+  // ⚙️ Enlaces del sistema
+  var URL_PANEL = 'https://script.google.com/a/macros/colegiolacolinaclc.edu.co/s/AKfycbzGXnTyceMIPNUt8aFaikTMfUZI_YYmPYgoHp5KOs8PZApVMZW99pa-eIfWwWaNsTzMqA/exec?panel=1';                                       // implementación «Panel» de Apps Script + ?panel=1
+  var URL_EXAMEN = new URL('./', location.href).href.replace(/inicio\.html$/, ''); // página del examen (este mismo sitio)
+
+  document.getElementById('linkExamen').value = URL_EXAMEN;
+  document.getElementById('abrirExamen').href = URL_EXAMEN;
+  document.getElementById('abrirPanel').href = URL_PANEL;
+
+  function aviso(t){ var a=document.getElementById('aviso'); a.textContent=t; a.classList.add('ver'); clearTimeout(a._t); a._t=setTimeout(function(){a.classList.remove('ver');},1800); }
+  document.getElementById('copiarExamen').addEventListener('click', function(){
+    var input = document.getElementById('linkExamen');
+    function respaldo(){ input.select(); input.setSelectionRange(0, 99999); try { document.execCommand('copy'); aviso('Enlace copiado'); } catch(e){ aviso('Selecciona el enlace y cópialo con Ctrl+C'); } }
+    try {
+      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(URL_EXAMEN).then(function(){ aviso('Enlace copiado'); }, respaldo);
+      else respaldo();
+    } catch(e){ respaldo(); }
+  });
+</script>
+</body>
+</html>
